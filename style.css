@@ -22,7 +22,7 @@ svg,i,h1 span,.prompt,code,nav .active,a:hover{color:var(--g)}
 nav{gap:42px;color:#c2d0ee;position:absolute;left:50%;transform:translateX(-50%)}
 nav .active:before{content:'';width:6px;height:6px;background:currentColor;box-shadow:0 0 10px}
 button,.actions a,.links a,article{background:#060e28;border:1px solid #29447f;}
-button{padding:10px 16px;font:14px m,v;cursor:pointer}
+button,#lang{padding:10px 16px;font:14px m,v;cursor:pointer}
 a:hover,button:hover{border-color:var(--g)}
 i{display:block;width:20px;height:20px;background:currentColor;mask:var(--icon) center/contain no-repeat;flex:none}
 .hero{border-bottom:1px solid var(--line)}
@@ -176,14 +176,14 @@ article:hover,.links a:hover,.actions a:hover,#lang:hover,#boot button:hover{
 }
 
 /* Terminal frame corners */
-header,article,.links a,.console,.actions a,button{
+header,article,.links a,.console,.actions a,#lang,button{
  --corner:11px;
  --stroke:linear-gradient(#76adff 0 0);
  border-radius:0;
 }
-.console,.actions a,button{position:relative}
-.actions a,button{--corner:7px}
-:is(header,article,.links a,.console,.actions a,button)::after{
+.console,.actions a,#lang,button{position:relative}
+.actions a,#lang,button{--corner:7px}
+:is(header,article,.links a,.console,.actions a,#lang,button)::after{
  content:"";position:absolute;inset:-1px;pointer-events:none;
  background:
  var(--stroke) left top,var(--stroke) right top,
@@ -195,11 +195,11 @@ header,article,.links a,.console,.actions a,button{
  background-repeat:no-repeat
 }
 @media (prefers-reduced-motion:no-preference){
- :is(article,.links a,.actions a,button)::after{
+ :is(article,.links a,.actions a,#lang,button)::after{
   transition:background-size 360ms cubic-bezier(.22,.7,.25,1)
  }
 }
-:is(article,.links a,.actions a,button):is(:hover,:focus-visible)::after{
+:is(article,.links a,.actions a,#lang,button):is(:hover,:focus-visible)::after{
  --stroke:linear-gradient(#cef1ff 0 0);
  --corner:calc(50% + 1px)
 }
@@ -215,7 +215,7 @@ header,article,.links a,.console,.actions a,button{
  :is(:hover,:focus-visible) > .neon{
   animation:orbit 2.2s linear 360ms infinite,ignite .15s ease 360ms forwards
  }
- :is(article,.links a,.actions a,button):is(:hover,:focus-visible)::after{
+ :is(article,.links a,.actions a,#lang,button):is(:hover,:focus-visible)::after{
   --stroke:linear-gradient(#639cff 0 0)
  }
 }
@@ -235,3 +235,5 @@ header,article,.links a,.console,.actions a,button{
 @media(max-width:950px){.layer-name{font-size:12px;padding:5px 7px}}
 @media(max-width:760px){.stack-view{width:min(100%,410px);margin:auto}}
 .layer-name bdi{display:inline;direction:inherit;font:inherit;color:#e5f4ff}.layer-name bdi[dir=rtl]{direction:rtl}
+
+footer{gap:6px;align-items:center}footer span{font-family:v}

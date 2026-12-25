@@ -1,18 +1,15 @@
 const root=document.documentElement
-const labels=document.querySelectorAll('[data-en]')
-labels.forEach(el=>el.dataset.fa=el.textContent)
-function language(en){
- root.lang=en?'en':'fa'
- root.dir=en?'ltr':'rtl'
- labels.forEach(el=>el.textContent=el.dataset[root.lang])
+const languageLink=document.querySelector('#lang')
+// Restore an explicit language preference on direct visits to the homepage.
+if(root.lang==='en' && !document.referrer && !location.hash){
+ try{
+  if(localStorage.language==='fa')location.replace(languageLink.href)
+ }catch{}
 }
-let preferredLanguage='en'
-try{preferredLanguage=localStorage.language || 'en'}catch{}
-language(preferredLanguage!=='fa')
-document.querySelector('#lang').onclick=()=>{
- language(root.lang==='fa')
- try{localStorage.language=root.lang}catch{}
-}
+languageLink.addEventListener('click',()=>{
+ languageLink.hash=location.hash
+ try{localStorage.language=languageLink.hreflang}catch{}
+})
 function highlight(){
  const current=scrollY+innerHeight>=document.body.scrollHeight-2?'#contact':
  document.querySelector('#services').getBoundingClientRect().top<innerHeight*.45?'#services':'#home'
@@ -144,7 +141,7 @@ resizeRain()
 runRain()
 
 const boot=document.querySelector('#boot')
-if(motion.matches){
+if(motion.matches && !location.hash && !document.referrer.startsWith(location.origin+'/')){
  const log=boot.querySelector('.log')
  const messages=[
   'Loading Linux kernel ...',
@@ -339,7 +336,7 @@ for(const surface of document.querySelectorAll('article,.links a,.actions a,#lan
 }
 
 // Normalized path length keeps the light on the perimeter at any aspect ratio.
-for(const surface of document.querySelectorAll('article,.links a,.actions a,button')){
+for(const surface of document.querySelectorAll('article,.links a,.actions a,button,#lang')){
  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
  svg.setAttribute('class','neon')
  svg.setAttribute('aria-hidden','true')
